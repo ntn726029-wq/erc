@@ -1,0 +1,123 @@
+{
+  "entities": {
+    "SOSAlert": {
+      "title": "SOS Alert",
+      "description": "Stores emergency SOS alerts from users.",
+      "type": "object",
+      "properties": {
+        "user_id": { "type": "string" },
+        "user_name": { "type": "string" },
+        "user_phone": { "type": "string" },
+        "channel_id": { "type": "string" },
+        "channel_name": { "type": "string" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "cross_street": { "type": "string" },
+        "escape_route": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "resolved"] },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["user_id", "lat", "lng", "status", "created_at"]
+    },
+    "User": {
+      "title": "User Profile",
+      "description": "Stores user profile information and preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "membership_number": { "type": "string" },
+        "governorate": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "status": { "type": "string", "enum": ["pending", "active", "suspended"] },
+        "is_email_verified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "Channel": {
+      "title": "Zello Channel",
+      "description": "Stores Zello channel information.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "governorate": { "type": "string" },
+        "agoraAppId": { "type": "string" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" }
+      },
+      "required": ["name", "governorate"]
+    },
+    "Location": {
+      "title": "Location",
+      "description": "Stores map location information.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "type": { "type": "string", "enum": ["hospital", "police", "service", "other"] }
+      },
+      "required": ["name", "lat", "lng", "type"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Stores private messages between users.",
+      "type": "object",
+      "properties": {
+        "from_user_id": { "type": "string" },
+        "to_user_id": { "type": "string" },
+        "content": { "type": "string" },
+        "sent_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["from_user_id", "to_user_id", "content", "sent_at"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Stores community posts.",
+      "type": "object",
+      "properties": {
+        "user_id": { "type": "string" },
+        "user_name": { "type": "string" },
+        "user_image": { "type": "string" },
+        "content": { "type": "string" },
+        "image": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["user_id", "user_name", "content", "created_at"]
+    },
+    "ResetRequest": {
+      "title": "Reset Request",
+      "description": "Stores password reset requests.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "status": { "type": "string", "enum": ["sent", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "status", "createdAt"]
+    },
+    "SystemConfig": {
+      "title": "System Configuration",
+      "description": "Stores global system settings like admin email.",
+      "type": "object",
+      "properties": {
+        "admin_email": { "type": "string", "format": "email" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["admin_email"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": { "schema": "User", "description": "User profiles" },
+    "/channels/{id}": { "schema": "Channel", "description": "Zello channels" },
+    "/locations/{id}": { "schema": "Location", "description": "Map locations" },
+    "/messages/{id}": { "schema": "Message", "description": "Private messages" },
+    "/posts/{id}": { "schema": "Post", "description": "Community posts" },
+    "/reset_requests/{id}": { "schema": "ResetRequest", "description": "Password reset requests" },
+    "/system_config/{id}": { "schema": "SystemConfig", "description": "Global system settings" },
+    "/sos_alerts/{id}": { "schema": "SOSAlert", "description": "Emergency SOS alerts" }
+  }
+}
